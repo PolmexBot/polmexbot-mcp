@@ -1,0 +1,55 @@
+{
+  "name": "polmexbot-mcp",
+  "version": "1.2.0",
+  "type": "module",
+  "description": "Official MCP server, no-wallet sandbox, and reference AI agents for Polmexbot — automated Polymarket 5-minute crypto trading engine.",
+  "license": "MIT",
+  "homepage": "https://www.polmexbot.xyz/agents/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PolmexBot/polmexbot-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PolmexBot/polmexbot-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "polymarket",
+    "polymarket-bot",
+    "prediction-markets",
+    "ai-agents",
+    "crypto-trading",
+    "polmexbot",
+    "claude",
+    "cursor"
+  ],
+  "bin": {
+    "polmexbot-mcp": "src/server.mjs",
+    "polmexbotxyz-mcp": "src/server.mjs",
+    "polmexbotpro-mcp": "src/server.mjs"
+  },
+  "files": [
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/sandbox.test.mjs",
+    "monitor": "node examples/read-only-monitor.mjs --sandbox",
+    "agent": "node examples/supervised-agent.mjs --sandbox",
+    "autonomous": "node examples/autonomous-agent.mjs --sandbox",
+    "alerts": "node examples/alert-agent.mjs --sandbox"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "^4.0.0"
+  }
+}

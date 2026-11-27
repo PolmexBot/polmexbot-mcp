@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm install
+      - run: npm test
+      - run: npm run monitor
+      - run: node examples/supervised-agent.mjs --sandbox --approve
+      - run: node examples/autonomous-agent.mjs --sandbox
+      - run: node examples/autonomous-agent.mjs --sandbox --eoa
+      - run: npm run alerts

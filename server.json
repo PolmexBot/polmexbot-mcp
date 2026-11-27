@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.PolmexBot/polmexbot-mcp",
+  "description": "Official MCP server & no-wallet sandbox for Polmexbot — automated Polymarket 5-minute crypto trading engine (BTC, ETH, SOL, XRP, DOGE, BNB).",
+  "repository": {
+    "url": "https://github.com/PolmexBot/polmexbot-mcp",
+    "source": "github"
+  },
+  "version": "1.2.0",
+  "websiteUrl": "https://www.polmexbot.xyz/agents/mcp"
+}

@@ -1,0 +1,40 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      baseUrl:
+        type: string
+        default: "https://www.polmexbot.xyz"
+        description: "Polmexbot API base URL (https://www.polmexbot.xyz or https://www.polmexbot.pro)"
+      sandbox:
+        type: boolean
+        default: true
+        description: "Run in no-wallet in-memory sandbox mode (100 simulated pUSD, zero network requests)"
+      token:
+        type: string
+        description: "Existing Polmexbot account bearer token for live read-only or supervised mode"
+      enableControls:
+        type: boolean
+        default: false
+        description: "Enable supervised write controls (apply_config, start_bot, stop_bot)"
+      approvalToken:
+        type: string
+        description: "Owner-created approval secret required in supervised control mode"
+      autonomous:
+        type: boolean
+        default: false
+        description: "Enable autonomous private-key wallet login and strategy control"
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["src/server.mjs"],
+      env: {
+        POLMEXBOT_BASE_URL: config.baseUrl || "https://www.polmexbot.xyz",
+        POLMEXBOT_SANDBOX: config.sandbox ? "true" : "false",
+        ...(config.token ? { POLMEXBOT_TOKEN: config.token } : {}),
+        ...(config.enableControls ? { POLMEXBOT_ENABLE_CONTROLS: "true" } : {}),
+        ...(config.approvalToken ? { POLMEXBOT_APPROVAL_TOKEN: config.approvalToken } : {}),
+        ...(config.autonomous ? { POLMEXBOT_AUTONOMOUS: "true" } : {})
+      }
+    })
