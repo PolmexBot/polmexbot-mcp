@@ -4,6 +4,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { PolmexbotClient } from './api-client.mjs';
 import { defaultBaseUrl, readEnv } from './env.mjs';
 import { SandboxClient } from './sandbox.mjs';
+import { registerPrompts } from './prompts.mjs';
 import { registerTools } from './tools.mjs';
 
 const sandbox = readEnv('SANDBOX') === 'true';
@@ -44,10 +45,11 @@ const instructions = autonomous
     ].join(' ');
 
 const server = new McpServer(
-  { name: 'polmexbot-mcp', version: '1.2.0' },
+  { name: 'polmexbot-mcp', version: '1.3.0' },
   { instructions },
 );
 
 registerTools(server, client, { sandbox, controls, approvalToken, autonomous });
+registerPrompts(server, { sandbox, autonomous });
 await server.connect(new StdioServerTransport());
 console.error(`Polmexbot MCP ready (${sandbox ? autonomous ? 'sandbox autonomous' : 'sandbox supervised' : autonomous ? 'live autonomous' : controls ? 'live read/control' : 'live read-only'}) [${baseUrl}]`);

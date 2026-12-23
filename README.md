@@ -151,6 +151,19 @@ If a dedicated EOA already holds **pUSD** (and a little **POL** for approval gas
 
 ---
 
+## Built-In MCP Prompts & Agent Skill (`SKILL.md`)
+
+Polmexbot MCP ships with **4 ready-to-use MCP prompts** (clickable in Claude Desktop / Cursor / Windsurf) plus a standalone **[`SKILL.md`](./SKILL.md)** for Claude Code, OpenClaw, and Codex:
+
+| Prompt | Arguments | What it does |
+| --- | --- | --- |
+| `paper_trade_demo` | — | Runs a full zero-risk sandbox cycle (`preview_config` → `apply_config` → `start_bot` → inspect → `stop_bot`). |
+| `safety_check` | — | Read-only audit of balance, approvals, restrictions, proxy link, and engine freshness. |
+| `daily_status_report` | — | Summarizes P&L, win rate, open positions, recent trades, and notable log errors/skips. |
+| `strategy_setup` | `strategy`, `bankroll` | Previews a conservative strategy patch scaled to your bankroll (asks for approval first). |
+
+---
+
 ## Reference Agents & Local Development
 
 ```bash

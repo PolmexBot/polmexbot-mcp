@@ -73,3 +73,28 @@ test('sandbox autonomous direct-EOA connect -> prepare -> start -> stop loop', a
     await client.close();
   }
 });
+
+test('sandbox registers built-in MCP prompts', async () => {
+  const client = await connect(true);
+  try {
+    const { prompts } = await client.listPrompts();
+    const names = prompts.map(p => p.name);
+    for (const expected of ['paper_trade_demo', 'safety_check', 'daily_status_report', 'strategy_setup']) {
+      assert.ok(names.includes(expected), `missing prompt ${expected}`);
+    }
+
+    const demo = await client.getPrompt({ name: 'paper_trade_demo' });
+    assert.equal(demo.messages.length, 1);
+    assert.match(demo.messages[0].content.text, /SANDBOX-APPROVAL/);
+
+    const setup = await client.getPrompt({
+      name: 'strategy_setup',
+      arguments: { strategy: 'aistrat', bankroll: '500' },
+    });
+    assert.equal(setup.messages.length, 1);
+    assert.match(setup.messages[0].content.text, /aistrat/);
+    assert.match(setup.messages[0].content.text, /500/);
+  } finally {
+    await client.close();
+  }
+});

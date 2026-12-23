@@ -60,7 +60,7 @@ export function registerTools(server, client, { sandbox = false, controls = fals
   }, () => ({
     ok: true,
     name: 'Polmexbot',
-    version: '1.2.2',
+    version: '1.3.0',
     sandbox,
     controlsEnabled: controls,
     autonomousEnabled: autonomous,
