@@ -27,8 +27,7 @@
   ],
   "bin": {
     "polmexbot-mcp": "src/server.mjs",
-    "polmexbotxyz-mcp": "src/server.mjs",
-    "polmexbotpro-mcp": "src/server.mjs"
+    "polmexboteu-mcp": "src/server.mjs"
   },
   "files": [
     "src/",

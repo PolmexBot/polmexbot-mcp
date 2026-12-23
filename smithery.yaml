@@ -6,7 +6,7 @@ startCommand:
       baseUrl:
         type: string
         default: "https://www.polmexbot.eu"
-        description: "Polmexbot API base URL (https://www.polmexbot.eu, https://www.polmexbot.xyz, or https://www.polmexbot.pro)"
+        description: "Polmexbot API base URL (https://www.polmexbot.eu)"
       sandbox:
         type: boolean
         default: true

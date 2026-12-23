@@ -67,7 +67,7 @@ export function registerTools(server, client, { sandbox = false, controls = fals
     privateKeyLoginEnabled: autonomous,
     authenticated: Boolean(client.token),
     baseUrl,
-    mirrors: ['https://www.polmexbot.eu', 'https://www.polmexbot.xyz', 'https://www.polmexbot.pro'],
+    mirrors: ['https://www.polmexbot.eu'],
     repository: 'https://github.com/PolmexBot/polmexbot-mcp',
     documentation: `${baseUrl}/agents/mcp`,
     openapi: `${baseUrl}/openapi.json`,
