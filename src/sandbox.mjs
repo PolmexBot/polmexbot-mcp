@@ -26,7 +26,7 @@ const DEFAULT_CONFIG = {
 };
 
 export class SandboxClient {
-  constructor({ baseUrl = 'https://www.polmexbot.xyz' } = {}) {
+  constructor({ baseUrl = 'https://www.polmexbot.eu' } = {}) {
     this.baseUrl = baseUrl.replace(/\/+$/, '');
     this.token = 'sandbox-session';
     this.config = { ...DEFAULT_CONFIG };

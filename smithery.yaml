@@ -5,8 +5,8 @@ startCommand:
     properties:
       baseUrl:
         type: string
-        default: "https://www.polmexbot.xyz"
-        description: "Polmexbot API base URL (https://www.polmexbot.xyz or https://www.polmexbot.pro)"
+        default: "https://www.polmexbot.eu"
+        description: "Polmexbot API base URL (https://www.polmexbot.eu, https://www.polmexbot.xyz, or https://www.polmexbot.pro)"
       sandbox:
         type: boolean
         default: true
@@ -30,7 +30,7 @@ startCommand:
       command: "node",
       args: ["src/server.mjs"],
       env: {
-        POLMEXBOT_BASE_URL: config.baseUrl || "https://www.polmexbot.xyz",
+        POLMEXBOT_BASE_URL: config.baseUrl || "https://www.polmexbot.eu",
         POLMEXBOT_SANDBOX: config.sandbox ? "true" : "false",
         ...(config.token ? { POLMEXBOT_TOKEN: config.token } : {}),
         ...(config.enableControls ? { POLMEXBOT_ENABLE_CONTROLS: "true" } : {}),

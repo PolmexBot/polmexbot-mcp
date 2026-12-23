@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
 
-Official **Model Context Protocol (MCP)** server, no-wallet in-memory sandbox, and reference AI agents for **[Polmexbot](https://www.polmexbot.xyz)** (also compatible with **[polmexbot.pro](https://www.polmexbot.pro)**) — an automated Polymarket trading engine for 5-minute crypto up/down rounds (**BTC, ETH, SOL, XRP, DOGE, BNB**).
+Official **Model Context Protocol (MCP)** server, no-wallet in-memory sandbox, and reference AI agents for **[Polmexbot](https://www.polmexbot.eu)** (also compatible with **[polmexbot.xyz](https://www.polmexbot.xyz)** and **[polmexbot.pro](https://www.polmexbot.pro)**) — an automated Polymarket trading engine for 5-minute crypto up/down rounds (**BTC, ETH, SOL, XRP, DOGE, BNB**).
 
 Polmexbot exposes structured tools for wallet readiness, configuration preview & validation, engine start/stop, positions, trades, and live logs. It controls Polmexbot's existing strategy engine (`constellation`, `aistrat`, `aces`, `custom`) and does **not** expose arbitrary buy/sell or market-making order placement.
 
@@ -39,7 +39,7 @@ npm install -g github:PolmexBot/polmexbot-mcp
 POLMEXBOT_SANDBOX=true polmexbot-mcp
 ```
 
-> **Official site endpoints:** Default API base URL is `https://www.polmexbot.xyz`. To target `polmexbot.pro`, set `"POLMEXBOT_BASE_URL": "https://www.polmexbot.pro"`. Legacy `POLMEXBOTXYZ_*` and `POLMEXBOTPRO_*` environment prefixes are also supported automatically.
+> **Official site endpoints:** Default API base URL is `https://www.polmexbot.eu`. To target a mirror, set `"POLMEXBOT_BASE_URL"` to `"https://www.polmexbot.xyz"` or `"https://www.polmexbot.pro"`. `POLMEXBOTEU_*`, `POLMEXBOTXYZ_*`, and `POLMEXBOTPRO_*` environment prefixes are also supported automatically.
 
 > **Region note for live API calls:** Live Polmexbot API endpoints follow Polymarket regional restrictions (US IPs receive HTTP `451`). Sandbox mode works anywhere with no network calls; for live trading, run your MCP client / agent server outside the US (e.g. EU or Asia).
 
@@ -49,7 +49,7 @@ POLMEXBOT_SANDBOX=true polmexbot-mcp
 
 ### 1. Live Read-Only Mode (Default)
 
-A human connects their account via [Polmexbot Settings](https://www.polmexbot.xyz/settings) (or [polmexbot.pro/settings](https://www.polmexbot.pro/settings)) and passes only the bearer token:
+A human connects their account via [Polmexbot Settings](https://www.polmexbot.eu/settings) (or [polmexbot.xyz/settings](https://www.polmexbot.xyz/settings) / [polmexbot.pro/settings](https://www.polmexbot.pro/settings)) and passes only the bearer token:
 
 ```json
 {
@@ -58,7 +58,7 @@ A human connects their account via [Polmexbot Settings](https://www.polmexbot.xy
       "command": "npx",
       "args": ["-y", "github:PolmexBot/polmexbot-mcp"],
       "env": {
-        "POLMEXBOT_BASE_URL": "https://www.polmexbot.xyz",
+        "POLMEXBOT_BASE_URL": "https://www.polmexbot.eu",
         "POLMEXBOT_TOKEN": "your-account-bearer-token"
       }
     }
@@ -79,7 +79,7 @@ Require an explicit human approval token + immutable `previewHash` before applyi
       "command": "npx",
       "args": ["-y", "github:PolmexBot/polmexbot-mcp"],
       "env": {
-        "POLMEXBOT_BASE_URL": "https://www.polmexbot.xyz",
+        "POLMEXBOT_BASE_URL": "https://www.polmexbot.eu",
         "POLMEXBOT_TOKEN": "your-account-bearer-token",
         "POLMEXBOT_ENABLE_CONTROLS": "true",
         "POLMEXBOT_APPROVAL_TOKEN": "owner-created-approval-secret"
@@ -105,7 +105,7 @@ For trusted autonomous agents managing a dedicated, limited-funds Polygon wallet
       "command": "npx",
       "args": ["-y", "github:PolmexBot/polmexbot-mcp"],
       "env": {
-        "POLMEXBOT_BASE_URL": "https://www.polmexbot.xyz",
+        "POLMEXBOT_BASE_URL": "https://www.polmexbot.eu",
         "POLMEXBOT_AUTONOMOUS": "true"
       }
     }
@@ -172,14 +172,14 @@ node examples/alert-agent.mjs --sandbox
 
 ## Machine Discovery & Official Links
 
-| Resource | polmexbot.xyz | polmexbot.pro |
-| --- | --- | --- |
-| MCP Guide | https://www.polmexbot.xyz/agents/mcp | https://www.polmexbot.pro/agents/mcp |
-| REST API Guide | https://www.polmexbot.xyz/agents | https://www.polmexbot.pro/agents |
-| OpenAPI 3.1 | https://www.polmexbot.xyz/openapi.json | https://www.polmexbot.pro/openapi.json |
-| `llms.txt` | https://www.polmexbot.xyz/llms.txt | https://www.polmexbot.pro/llms.txt |
-| Markdown Guide | https://www.polmexbot.xyz/agents.md | https://www.polmexbot.pro/agents.md |
-| OAuth Metadata | https://www.polmexbot.xyz/.well-known/oauth-protected-resource | https://www.polmexbot.pro/.well-known/oauth-protected-resource |
+| Resource | polmexbot.eu (Primary) | polmexbot.xyz | polmexbot.pro |
+| --- | --- | --- | --- |
+| MCP Guide | https://www.polmexbot.eu/agents/mcp | https://www.polmexbot.xyz/agents/mcp | https://www.polmexbot.pro/agents/mcp |
+| REST API Guide | https://www.polmexbot.eu/agents | https://www.polmexbot.xyz/agents | https://www.polmexbot.pro/agents |
+| OpenAPI 3.1 | https://www.polmexbot.eu/openapi.json | https://www.polmexbot.xyz/openapi.json | https://www.polmexbot.pro/openapi.json |
+| `llms.txt` | https://www.polmexbot.eu/llms.txt | https://www.polmexbot.xyz/llms.txt | https://www.polmexbot.pro/llms.txt |
+| Markdown Guide | https://www.polmexbot.eu/agents.md | https://www.polmexbot.xyz/agents.md | https://www.polmexbot.pro/agents.md |
+| OAuth Metadata | https://www.polmexbot.eu/.well-known/oauth-protected-resource | https://www.polmexbot.xyz/.well-known/oauth-protected-resource | https://www.polmexbot.pro/.well-known/oauth-protected-resource |
 
 ## Security
 

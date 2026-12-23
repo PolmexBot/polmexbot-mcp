@@ -42,7 +42,7 @@ function register(server, name, definition, handler) {
 }
 
 export function registerTools(server, client, { sandbox = false, controls = false, approvalToken = '', autonomous = false } = {}) {
-  const baseUrl = (client.baseUrl || 'https://www.polmexbot.xyz').replace(/\/+$/, '');
+  const baseUrl = (client.baseUrl || 'https://www.polmexbot.eu').replace(/\/+$/, '');
   const read = (name, title, description, path, method = 'GET', auth = true) => {
     register(server, name, {
       title,
@@ -67,7 +67,7 @@ export function registerTools(server, client, { sandbox = false, controls = fals
     privateKeyLoginEnabled: autonomous,
     authenticated: Boolean(client.token),
     baseUrl,
-    mirrors: ['https://www.polmexbot.xyz', 'https://www.polmexbot.pro'],
+    mirrors: ['https://www.polmexbot.eu', 'https://www.polmexbot.xyz', 'https://www.polmexbot.pro'],
     repository: 'https://github.com/PolmexBot/polmexbot-mcp',
     documentation: `${baseUrl}/agents/mcp`,
     openapi: `${baseUrl}/openapi.json`,

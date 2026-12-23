@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Official MCP server, no-wallet sandbox, and reference AI agents for Polmexbot — automated Polymarket 5-minute crypto trading engine.",
   "license": "MIT",
-  "homepage": "https://www.polmexbot.xyz/agents/mcp",
+  "homepage": "https://www.polmexbot.eu/agents/mcp",
   "repository": {
     "type": "git",
     "url": "https://github.com/PolmexBot/polmexbot-mcp.git"
