@@ -1,6 +1,6 @@
 {
   "name": "polmexbot-mcp",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "module",
   "description": "Official MCP server, no-wallet sandbox, and reference AI agents for Polmexbot — automated Polymarket 5-minute crypto trading engine.",
   "license": "MIT",
